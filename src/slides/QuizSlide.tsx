@@ -55,7 +55,7 @@ export function QuizSlide({ colors, onScore }: QuizSlideProps) {
 
   if (showAll) {
     return (
-      <div className="slide-frame">
+      <div className="slide-frame quiz-all-frame">
         <p className="kicker">Frases fuera de contexto</p>
         <h2 className="slide-title">Todas las frases, sin examen</h2>
         <div className="stack">
@@ -111,11 +111,14 @@ export function QuizSlide({ colors, onScore }: QuizSlideProps) {
   }
 
   return (
-    <div className="slide-frame">
-      <p className="kicker">
-        Adiviná quién dijo esto · {index + 1}/8
-      </p>
-      <h2 className="quiz-quote">“{question.quote}”</h2>
+    <div className="slide-frame quiz-frame">
+      <div className="col-main quiz-left">
+        <p className="kicker">
+          Adiviná quién dijo esto · {index + 1}/8
+        </p>
+        <h2 className="quiz-quote">“{question.quote}”</h2>
+      </div>
+      <div className="col-side quiz-right">
       <div className="name-grid">
         {FRIENDS.map((name) => {
           let extra = ''
@@ -151,6 +154,7 @@ export function QuizSlide({ colors, onScore }: QuizSlideProps) {
         <button className="ghost-btn" type="button" onClick={() => setShowAll(true)}>
           Saltar / Ver todas las frases
         </button>
+      </div>
       </div>
     </div>
   )

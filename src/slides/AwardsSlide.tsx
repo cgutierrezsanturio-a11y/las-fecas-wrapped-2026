@@ -8,7 +8,7 @@ export function AwardsSlide() {
     <div className="slide-frame">
       <p className="kicker">Los Premios Cariñosos 2026</p>
       <h2 className="slide-title">Y el Oscar es para...</h2>
-      <p className="lede">Tocá una tarjeta. O scrolleá, que hay para todas.</p>
+      <p className="lede">Tocá una tarjeta para ver cada premio.</p>
       <div className="award-list">
         {AWARDS.map((award, index) => (
           <button

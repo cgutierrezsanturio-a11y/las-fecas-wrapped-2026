@@ -70,7 +70,12 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'ArrowRight') next()
+      const target = event.target as HTMLElement | null
+      const onButton = !!target?.closest?.('button, a, input')
+      if (event.key === 'ArrowRight' || (event.key === ' ' && !onButton)) {
+        event.preventDefault()
+        next()
+      }
       if (event.key === 'ArrowLeft') prev()
     }
     window.addEventListener('keydown', onKey)
@@ -286,6 +291,25 @@ export default function App() {
             </button>
           </div>
         </div>
+
+        <button
+          className="side-arrow side-arrow-left"
+          type="button"
+          aria-label="Anterior"
+          onClick={prev}
+          disabled={index === 0}
+        >
+          ‹
+        </button>
+        <button
+          className="side-arrow side-arrow-right"
+          type="button"
+          aria-label="Siguiente"
+          onClick={index === 0 ? start : next}
+          disabled={index === SLIDE_COUNT - 1}
+        >
+          ›
+        </button>
 
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
