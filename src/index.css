@@ -801,3 +801,50 @@ h3 {
     transform: translateY(0);
   }
 }
+
+/* Ranking: solo Top 3 */
+.rank-list-top3 {
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.rank-row-top3 {
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  padding: 18px 16px;
+  border-radius: 22px;
+}
+
+.rank-row-top3.rank-first {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+}
+
+.rank-medal {
+  font-size: 30px;
+  line-height: 1;
+  text-align: center;
+}
+
+.rank-row-top3 .who {
+  font-size: 20px;
+}
+
+.rank-row-top3 .bar-track {
+  height: 10px;
+  margin-top: 8px;
+}
+
+.rank-row-top3 .rank-meta {
+  font-size: 13px;
+}
+
+.rank-row-top3 .rank-meta b {
+  font-size: 22px;
+}
+
+.rank-list-top3 + .bonus {
+  margin-top: 22px;
+  font-size: 14px;
+  padding: 14px 16px;
+}

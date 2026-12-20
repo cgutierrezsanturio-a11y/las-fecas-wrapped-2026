@@ -1,16 +1,19 @@
 import { CELI_MENTIONS, RANKING, formatInt, formatPct } from '../data'
 
+const TOP3 = RANKING.slice(0, 3)
+const MEDALS = ['🥇', '🥈', '🥉']
+
 export function RankingSlide() {
-  const max = RANKING[0].messages
+  const max = TOP3[0].messages
 
   return (
     <div className="slide-frame">
-      <p className="kicker">El ranking oficial</p>
+      <p className="kicker">El ranking oficial · Top 3</p>
       <h2 className="slide-title">Quién se cargó el grupo al hombro</h2>
-      <div className="rank-list">
-        {RANKING.map((row, index) => (
-          <div className="rank-row" key={row.name}>
-            <strong>{index + 1}</strong>
+      <div className="rank-list rank-list-top3">
+        {TOP3.map((row, index) => (
+          <div className={`rank-row rank-row-top3${index === 0 ? ' rank-first' : ''}`} key={row.name}>
+            <strong className="rank-medal">{MEDALS[index]}</strong>
             <div>
               <div className="who">{row.name}</div>
               <div className="bar-track">
@@ -18,7 +21,7 @@ export function RankingSlide() {
                   className="bar-fill"
                   style={{
                     ['--w' as string]: `${(row.messages / max) * 100}%`,
-                    animationDelay: `${index * 0.07}s`,
+                    animationDelay: `${index * 0.12}s`,
                   }}
                 />
               </div>
